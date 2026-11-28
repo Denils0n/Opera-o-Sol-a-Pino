@@ -1,0 +1,197 @@
+/* Cenas em volta do monitor do rádio: alerta, espaço e caos.
+   Tudo decorativo (aria-hidden), atrás do monitor, sem capturar cliques. */
+
+.cena { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.cena canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.monitor { position: relative; z-index: 1; width: min(940px, 100%) !important; }
+.cena canvas.osc { position: static; width: 100%; height: 62px; flex-shrink: 0; }
+
+/* Seletor de cena */
+.seletor {
+  position: fixed; left: 16px; bottom: 16px; z-index: 5;
+  display: flex; gap: 4px; padding: 4px; border-radius: 10px;
+  background: rgba(10, 10, 10, .72); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, .08);
+  font: 12px var(--mono); text-shadow: none;
+}
+.seletor span { color: #77736A; padding: 6px 8px 6px 6px; letter-spacing: .12em; }
+.seletor button {
+  font: inherit; color: #B9B3A6; background: none; border: 0; border-radius: 7px;
+  padding: 6px 10px; cursor: pointer; letter-spacing: .06em;
+}
+.seletor button:hover { color: #fff; }
+.seletor button[aria-pressed="true"] { background: rgba(255, 176, 0, .16); color: var(--forte); }
+
+/* ---------------------------------------------------------------- ALERTA */
+body.cena-alerta { background: radial-gradient(1200px 800px at 50% 40%, #1C0C0B, #070303 75%); }
+.alerta-pulso {
+  position: absolute; inset: 0;
+  background: radial-gradient(100% 80% at 50% 50%, transparent 35%, rgba(255, 30, 20, var(--pulso, .32)));
+  transition: opacity 2s;
+  animation: alerta-pulso 2.4s ease-in-out infinite;
+}
+@keyframes alerta-pulso { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+.sirene { position: absolute; top: -260px; width: 520px; height: 520px; border-radius: 50%; mix-blend-mode: screen; opacity: .55;
+  background: conic-gradient(from 0deg, rgba(255, 40, 25, .9), transparent 14%, transparent 50%, rgba(255, 40, 25, .9) 50%, transparent 64%, transparent);
+  -webkit-mask-image: radial-gradient(circle, #000 20%, transparent 70%); mask-image: radial-gradient(circle, #000 20%, transparent 70%);
+  animation: girar 2.2s linear infinite; }
+.sirene--e { left: -200px; }
+.sirene--d { right: -200px; animation-direction: reverse; }
+.sirene__lampada { position: absolute; top: 10px; width: 36px; height: 22px; border-radius: 18px 18px 4px 4px;
+  background: #FF3B2E; box-shadow: 0 0 30px 10px rgba(255, 50, 30, .7); animation: lampada 1.1s ease-in-out infinite; }
+.sirene__lampada--e { left: 20px; } .sirene__lampada--d { right: 20px; }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes lampada { 50% { background: #8A140D; box-shadow: 0 0 10px 2px rgba(255, 50, 30, .3); } }
+
+.faixa {
+  position: absolute; left: 0; right: 0; top: 0; height: 30px; overflow: hidden;
+  background: repeating-linear-gradient(-45deg, #FFB000 0 18px, #121212 18px 36px);
+  animation: faixa-anda 1.2s linear infinite; background-size: 50.9px 50.9px;
+  border-bottom: 2px solid #000;
+}
+@keyframes faixa-anda { to { background-position: 50.9px 0; } }
+.faixa__texto {
+  position: absolute; top: 4px; white-space: nowrap; font: 20px/22px var(--tela); letter-spacing: .12em; color: #FFE7E3;
+  background: #B3140C; padding: 0 14px; text-shadow: none; animation: letreiro 18s linear infinite;
+}
+@keyframes letreiro { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+body.cena-alerta { padding-top: 44px; }
+
+.console { position: absolute; top: 70px; bottom: 30px; width: 128px; padding: 14px 12px; display: flex; flex-direction: column; gap: 14px;
+  background: linear-gradient(#26201F, #151110); border: 1px solid #3A2C2A; border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 10px 30px rgba(0,0,0,.6); }
+.console--e { left: 18px; } .console--d { right: 18px; }
+.console__rotulo { font: 11px var(--mono); letter-spacing: .2em; color: #8E7F79; text-shadow: none; }
+.lampadas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.lamp { aspect-ratio: 1; border-radius: 3px; background: #2C1E1C; }
+.lamp.v { background: #FF3B2E; box-shadow: 0 0 8px rgba(255, 59, 46, .8); animation: lamp 1s steps(2) infinite; }
+.lamp.a { background: #FFB000; box-shadow: 0 0 8px rgba(255, 176, 0, .6); animation: lamp 1.6s steps(2) infinite; }
+.lamp.g { background: #2EBF6B; box-shadow: 0 0 6px rgba(46, 191, 107, .5); }
+@keyframes lamp { 50% { background: #3A1A16; box-shadow: none; } }
+.osc { height: 62px; border-radius: 6px; background: #0A0F0B; box-shadow: inset 0 0 12px #000; }
+.chaves-alav { display: flex; justify-content: space-between; padding: 0 4px; }
+.chaves-alav span { width: 10px; height: 26px; border-radius: 3px; background: linear-gradient(#9A948C, #4F4A44); }
+.chaves-alav span:nth-child(odd) { transform: rotate(14deg); }
+.chaves-alav span:nth-child(even) { transform: rotate(-14deg); }
+.medidor { height: 8px; border-radius: 4px; background: #2C1E1C; overflow: hidden; }
+.medidor i { display: block; height: 100%; background: #FF3B2E; animation: medidor 2.8s ease-in-out infinite; }
+@keyframes medidor { 0%, 100% { width: 30%; } 40% { width: 92%; } 70% { width: 55%; } }
+
+body.cena-alerta .monitor__moldura { animation: reflexo 2.4s ease-in-out infinite; }
+@keyframes reflexo {
+  0%, 100% { box-shadow: inset 0 2px 0 rgba(255,255,255,.08), inset 0 -3px 0 rgba(0,0,0,.4), 0 30px 60px rgba(0,0,0,.6); }
+  50% { box-shadow: inset 0 2px 0 rgba(255,120,100,.25), inset 0 -3px 0 rgba(0,0,0,.4), 0 0 80px rgba(255, 40, 25, .35), 0 30px 60px rgba(0,0,0,.6); }
+}
+
+/* ---------------------------------------------------------------- ESPAÇO */
+body.cena-espaco { background: #02030A; }
+.planeta {
+  position: absolute; right: -18vmax; bottom: -42vmax; width: 70vmax; height: 70vmax; border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.06), transparent 45%),
+    repeating-linear-gradient(170deg, rgba(255,255,255,.05) 0 2.5vmax, transparent 2.5vmax 6vmax),
+    radial-gradient(circle at 35% 30%, #3E7CC4, #1B3F78 45%, #0A1630 70%, #02040C 100%);
+  background-size: 100% 100%, 200% 200%, 100% 100%;
+  box-shadow: 0 0 6vmax 1vmax rgba(80, 150, 255, .35), inset -6vmax -4vmax 8vmax rgba(0,0,0,.85);
+  animation: nuvens 90s linear infinite;
+}
+@keyframes nuvens { to { background-position: 0 0, 200% 0, 0 0; } }
+.lua { position: absolute; left: 7vw; top: 12vh; width: 7vmax; height: 7vmax; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #CFC8BA, #6E675C 60%, #1E1C18);
+  box-shadow: inset -1.2vmax -.8vmax 1.6vmax rgba(0,0,0,.75); animation: flutua 14s ease-in-out infinite; }
+.satelite { position: absolute; top: 0; left: 0; width: 120px; offset-path: path('M -150 180 C 400 60, 900 120, 1700 40'); animation: orbita 38s linear infinite; }
+@keyframes orbita { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.satelite svg { width: 120px; height: 60px; animation: gira-sat 12s linear infinite; }
+@keyframes gira-sat { 50% { transform: rotate(14deg); } }
+.satelite .luz { animation: lamp-luz 1.4s steps(2) infinite; }
+@keyframes lamp-luz { 50% { opacity: 0; } }
+body.cena-espaco .monitor { animation: flutua 9s ease-in-out infinite; }
+body.cena-espaco .monitor__moldura { box-shadow: inset 0 2px 0 rgba(160,200,255,.14), inset 0 -3px 0 rgba(0,0,0,.4), -20px 0 60px rgba(60, 120, 255, .12), 0 30px 60px rgba(0,0,0,.7); }
+@keyframes flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ---------------------------------------------------------------- CAOS */
+body.cena-caos { background: radial-gradient(1000px 700px at 50% 35%, #1A1512, #060504 75%); }
+.caos-luz { position: absolute; inset: 0; background: radial-gradient(70% 55% at 50% 0%, rgba(255, 60, 40, .5), transparent 70%), radial-gradient(120% 90% at 50% 50%, transparent 50%, rgba(120, 10, 5, .45)); animation: falha 5s steps(1) infinite; }
+@keyframes falha {
+  0% { opacity: 1; } 7% { opacity: .35; } 9% { opacity: 1; } 31% { opacity: .5; } 33% { opacity: 1; }
+  58% { opacity: .2; } 61% { opacity: .9; } 63% { opacity: .4; } 66% { opacity: 1; } 100% { opacity: 1; }
+}
+.caos-sirene { position: absolute; top: -220px; left: 50%; width: 440px; height: 440px; margin-left: -220px; border-radius: 50%; mix-blend-mode: screen; opacity: .35;
+  background: conic-gradient(rgba(255, 50, 30, .9), transparent 12%, transparent 50%, rgba(255, 50, 30, .9) 50%, transparent 62%, transparent);
+  -webkit-mask-image: radial-gradient(circle, #000 15%, transparent 70%); mask-image: radial-gradient(circle, #000 15%, transparent 70%);
+  animation: girar 1.8s linear infinite; }
+.aviso-caos { position: absolute; writing-mode: vertical-rl; font: 26px var(--tela); letter-spacing: .14em; color: #FF5A45; text-shadow: 0 0 10px rgba(255, 70, 50, .7); }
+.aviso-caos--1 { left: 2.5vw; top: 16vh; transform: rotate(180deg); animation: piscando 1.3s steps(2) infinite; }
+.aviso-caos--2 { right: 2.5vw; bottom: 14vh; animation: piscando 1.9s steps(2) infinite; }
+@keyframes piscando { 50% { opacity: .15; } }
+
+body.cena-caos .monitor.treme { animation: treme .5s linear; }
+@keyframes treme {
+  10% { transform: translate(-4px, 2px) rotate(-.4deg); } 25% { transform: translate(5px, -3px) rotate(.5deg); }
+  40% { transform: translate(-3px, 3px) rotate(-.2deg); } 60% { transform: translate(3px, -1px); }
+  80% { transform: translate(-1px, 1px); } 100% { transform: none; }
+}
+body.cena-caos .monitor__tela.falha .terminal { animation: glitch .35s steps(3); }
+@keyframes glitch {
+  0% { transform: translateX(-6px); filter: brightness(1.6) contrast(1.4); clip-path: inset(10% 0 60% 0); }
+  50% { transform: translateX(5px); clip-path: inset(50% 0 20% 0); }
+  100% { transform: none; filter: none; clip-path: none; }
+}
+
+@media (max-width: 1240px) { .console { display: none; } }
+@media (max-width: 640px) {
+  .seletor { left: 8px; right: 8px; bottom: 8px; justify-content: center; }
+  body.cena-alerta { padding-top: 36px; }
+  .aviso-caos { display: none; }
+  body { padding-bottom: 60px !important; }
+}
+
+/* ------------------------------------------------ ALERTA acalmando com o quórum
+   nível 0 = nenhuma chave · 3 = lockdown anulado. Transições longas para a mudança ser sentida. */
+body.cena-alerta { transition: background 3s; }
+.sirene, .sirene__lampada, .faixa, .alerta-pulso { transition: opacity 2.5s, filter 2.5s; }
+
+body.cena-alerta[data-nivel="1"] { --pulso: .2; }
+body.cena-alerta[data-nivel="1"] .sirene { animation-duration: 3.6s; opacity: .38; }
+body.cena-alerta[data-nivel="1"] .alerta-pulso { animation-duration: 3.4s; }
+body.cena-alerta[data-nivel="1"] .faixa { animation-duration: 2s; }
+
+body.cena-alerta[data-nivel="2"] { --pulso: .1; background: radial-gradient(1200px 800px at 50% 40%, #1A130A, #070504 75%); }
+body.cena-alerta[data-nivel="2"] .sirene--d,
+body.cena-alerta[data-nivel="2"] .sirene__lampada--d { opacity: 0; }
+body.cena-alerta[data-nivel="2"] .sirene--e { animation-duration: 5s; opacity: .22; filter: hue-rotate(30deg); }
+body.cena-alerta[data-nivel="2"] .sirene__lampada--e { background: #FFB000; box-shadow: 0 0 26px 8px rgba(255, 176, 0, .55); animation-duration: 2.4s; }
+body.cena-alerta[data-nivel="2"] .alerta-pulso { animation-duration: 4.5s; }
+body.cena-alerta[data-nivel="2"] .faixa { animation-duration: 3s; }
+body.cena-alerta[data-nivel="2"] .faixa__texto { background: #8A5A00; }
+body.cena-alerta[data-nivel="2"] .monitor__moldura { animation-duration: 4.5s; }
+
+body.cena-alerta[data-nivel="3"] { --pulso: 0; background: radial-gradient(1200px 800px at 50% 40%, #0C1612, #040706 75%); }
+body.cena-alerta[data-nivel="3"] .sirene,
+body.cena-alerta[data-nivel="3"] .sirene__lampada,
+body.cena-alerta[data-nivel="3"] .alerta-pulso { opacity: 0; }
+body.cena-alerta[data-nivel="3"] .faixa { animation: none; background: repeating-linear-gradient(-45deg, #1E6B45 0 18px, #0E1512 18px 36px); }
+body.cena-alerta[data-nivel="3"] .faixa__texto { background: #145C38; color: #E3FFF0; }
+body.cena-alerta[data-nivel="3"] .medidor i { background: #2EBF6B; animation-duration: 8s; }
+body.cena-alerta[data-nivel="3"] .monitor__moldura { animation: none; }
+body.cena-alerta[data-nivel="3"] .console { border-color: #23362C; background: linear-gradient(#1A221E, #0F1412); }
+body[data-nivel="3"] .led { background: #3DDC97; box-shadow: 0 0 8px #3DDC97; }
+
+/* ------------------------------------------------ CAOS acalmando com o quórum */
+.caos-luz, .caos-sirene, .aviso-caos { transition: opacity 2.5s, color 2.5s, text-shadow 2.5s, filter 2.5s; }
+body.cena-caos { transition: background 3s; }
+
+body.cena-caos[data-nivel="1"] .caos-luz { animation-duration: 8s; }
+body.cena-caos[data-nivel="1"] .caos-sirene { animation-duration: 3.2s; opacity: .22; }
+body.cena-caos[data-nivel="1"] .aviso-caos { animation-duration: 2.6s; }
+
+body.cena-caos[data-nivel="2"] { background: radial-gradient(1000px 700px at 50% 35%, #18140F, #060504 75%); }
+body.cena-caos[data-nivel="2"] .caos-luz { animation: none; opacity: .45; filter: hue-rotate(25deg); }
+body.cena-caos[data-nivel="2"] .caos-sirene { animation-duration: 5s; opacity: .1; filter: hue-rotate(30deg); }
+body.cena-caos[data-nivel="2"] .aviso-caos { color: #FFB547; text-shadow: 0 0 8px rgba(255, 181, 71, .5); animation-duration: 4s; }
+
+body.cena-caos[data-nivel="3"] { background: radial-gradient(1000px 700px at 50% 35%, #0F1613, #040605 75%); }
+body.cena-caos[data-nivel="3"] .caos-luz { animation: none; opacity: .5; filter: hue-rotate(140deg) saturate(.6); }
+body.cena-caos[data-nivel="3"] .caos-sirene { opacity: 0; }
+body.cena-caos[data-nivel="3"] .aviso-caos { color: #3DDC97; text-shadow: 0 0 8px rgba(61, 220, 151, .45); animation: none; }

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Seguro do Doutor</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --bg2: #161b22;
+      --card: #1c2330;
+      --borda: #2b3444;
+      --texto: #e6edf3;
+      --fraco: #9aa7b8;
+      --verde: #3fb950;
+      --ambar: #f0b429;
+      --vermelho: #f85149;
+      --azul: #58a6ff;
+      --sombra: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(88, 166, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(63, 185, 80, 0.10), transparent 40%),
+        var(--bg);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    .tela {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .escondido { display: none !important; }
+
+    .login-card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 36px 32px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: var(--sombra);
+      text-align: center;
+    }
+
+    .selo { font-size: 44px; margin-bottom: 8px; }
+
+    .login-card h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.3px; }
+
+    .sub { color: var(--fraco); font-size: 13px; margin: 0 0 24px; }
+
+    form { text-align: left; }
+
+    label { display: block; font-size: 13px; color: var(--fraco); margin: 14px 0 6px; }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--bg2);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      color: var(--texto);
+      font-size: 15px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--azul); }
+
+    .campo-senha { position: relative; display: flex; }
+    .campo-senha input { padding-right: 48px; }
+
+    .btn-olho {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 6px 8px;
+    }
+
+    .btn-entrar {
+      width: 100%;
+      margin-top: 22px;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      background: var(--verde);
+      color: #06210c;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: filter 0.15s;
+    }
+
+    .btn-entrar:hover { filter: brightness(1.1); }
+
+    .erro {
+      color: var(--vermelho);
+      font-size: 13px;
+      min-height: 18px;
+      margin: 12px 0 0;
+      text-align: center;
+    }
+
+    .rodape { color: var(--fraco); font-size: 11px; margin-top: 22px; }
+
+    #tela-painel {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: var(--bg2);
+      border-bottom: 1px solid var(--borda);
+    }
+
+    .topbar h2 { margin: 0; font-size: 18px; }
+
+    .btn-sair {
+      background: transparent;
+      border: 1px solid var(--borda);
+      color: var(--texto);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-sair:hover { border-color: var(--vermelho); color: var(--vermelho); }
+
+    .conteudo { padding: 24px 28px; max-width: 1080px; width: 100%; margin: 0 auto; }
+
+    .aviso {
+      background: rgba(240, 180, 41, 0.12);
+      border: 1px solid var(--ambar);
+      color: var(--ambar);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .bloco {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .bloco h3 { margin: 0 0 14px; font-size: 16px; }
+
+    .chave-destaque {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--verde);
+      font-family: "Courier New", monospace;
+      margin: 4px 0 10px;
+    }
+
+    .lista { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.9; color: var(--texto); }
+    .lista li::marker { color: var(--azul); }
+
+    code {
+      background: var(--bg2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ambar);
+    }
+
+    .hash { display: inline-block; margin-top: 8px; padding: 10px 14px; font-size: 15px; word-break: break-all; }
+
+    .pequeno { font-size: 12px; color: var(--fraco); line-height: 1.5; }
+
+    .rodape-painel {
+      text-align: center;
+      color: var(--fraco);
+      font-size: 12px;
+      padding: 22px;
+      border-top: 1px solid var(--borda);
+      margin-top: 30px;
+    }
+
+    @media (max-width: 480px) {
+      .login-card { padding: 28px 20px; }
+      .conteudo { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela de login -->
+  <section id="tela-login" class="tela">
+    <div class="card login-card">
+      <div class="selo">🔒</div>
+      <h1>Site Seguro do Doutor</h1>
+      <p class="sub">Portal pessoal do Dr. Cristiano Lima — pesquisador sênior</p>
+
+      <form id="form-login" autocomplete="off">
+        <label for="usuario">Usuário</label>
+        <input id="usuario" name="usuario" type="text" placeholder="admin" />
+
+        <label for="senha">Senha</label>
+        <div class="campo-senha">
+          <input id="senha" name="senha" type="password" placeholder="••••••" />
+          <button type="button" id="ver-senha" class="btn-olho" title="Mostrar senha">👁</button>
+        </div>
+
+        <button type="submit" class="btn-entrar">Entrar</button>
+        <p id="erro-login" class="erro"></p>
+      </form>
+
+      <p class="rodape">v0.1 — feito com carinho (e com segurança) pelo próprio doutor</p>
+    </div>
+  </section>
+
+  <!-- Painel interno (populado só após o login) -->
+  <section id="tela-painel" class="tela escondido">
+    <header class="topbar">
+      <h2>Painel do Doutor</h2>
+      <button id="sair" class="btn-sair">Sair</button>
+    </header>
+
+    <main class="conteudo">
+      <div class="aviso">
+        ⚠️ Ambiente de demonstração. Todos os dados abaixo são <b>fictícios</b>.
+      </div>
+      <div id="dados" class="grid"></div>
+    </main>
+
+    <footer class="rodape-painel">
+      Site Seguro do Doutor · login e dados 100% no lado do cliente · CTF Operação Sol a Pino
+    </footer>
+  </section>
+
+  <script>
+    // Site Seguro do Doutor — Caminho B da Chave 1 (Dr. Cristiano Lima)
+    // ATENÇÃO: este site é INTENCIONALMENTE inseguro, é um alvo de CTF.
+    // A verificação de login acontece 100% no lado do cliente. Qualquer pessoa
+    // que abra o código-fonte vê as credenciais e a chave. Não use em produção.
+
+    // Credenciais "secretas" expostas no código (vibe coding de verdade):
+    const CREDENCIAIS = {
+      usuario: "doutorgatao",
+      senha: "gostosaosarado",
+    };
+
+    const formLogin = document.getElementById("form-login");
+    const inputUsuario = document.getElementById("usuario");
+    const inputSenha = document.getElementById("senha");
+    const btnVerSenha = document.getElementById("ver-senha");
+    const erroLogin = document.getElementById("erro-login");
+
+    const telaLogin = document.getElementById("tela-login");
+    const telaPainel = document.getElementById("tela-painel");
+    const btnSair = document.getElementById("sair");
+    const alvoDados = document.getElementById("dados");
+
+    // Os dados pessoais fictícios só são colocados na tela DEPOIS do login.
+    // Enquanto o painel está escondido, o #dados fica vazio.
+    function renderDados() {
+      alvoDados.innerHTML = `
+        <article class="bloco">
+          <h3>🔑 Chave de acesso</h3>
+          <p class="chave-destaque">1 FACACAFE</p>
+          <p class="pequeno">Não apagar! É a minha chave mestra favorita.</p>
+        </article>
+
+        <article class="bloco">
+          <h3>🔐 Senhas salvas</h3>
+          <ul class="lista">
+            <li>E-mail principal <code>dr.cristiano@jurema.exemplo</code> — <code>Cristiano123!</code></li>
+            <li>VPN da estação — <code>VpnJurema#2026</code></li>
+            <li>Painel da E.N.E.D.I.N.A. — <code>enedina-admin</code></li>
+            <li>Banco (internet banking) — <code>4207594238</code></li>
+          </ul>
+        </article>
+
+        <article class="bloco">
+          <h3>💳 Cartões (fictícios)</h3>
+          <ul class="lista">
+            <li>Cartão principal — <code>4111 1111 1111 1111</code> · validade <code>12/29</code> · CVV <code>123</code></li>
+            <li>Cartão reserva — <code>5500 0000 0000 0004</code> · validade <code>03/28</code> · CVV <code>456</code></li>
+          </ul>
+          <p class="pequeno">Nunca use dados reais aqui. São só de enfeite.</p>
+        </article>
+
+        <article class="bloco">
+          <h3>🧾 Hash da senha (para eu lembrar)</h3>
+          <p class="pequeno">Guardei o MD5 da minha senha favorita:</p>
+          <code class="hash">079e68c7579e018d88fe330004e665ec</code>
+          <p class="pequeno">Dizem que é seguro porque é "criptografado".</p>
+        </article>
+
+        <article class="bloco">
+          <h3>📝 Anotações pessoais</h3>
+          <ul class="lista">
+            <li>Regar a B.E.R.T.H.A. toda segunda.</li>
+            <li>Trocar a senha do roteador: <code>admin</code> (nunca mudei).</li>
+            <li>Comprar mais fósforos para a Caatinga.</li>
+          </ul>
+        </article>
+
+        <article class="bloco">
+          <h3>📞 Contatos</h3>
+          <ul class="lista">
+            <li>Dra. Aline Maia — ramal <code>145</code></li>
+            <li>Dra. Ana Julia — <code>@ana.cicada</code></li>
+            <li>Dra. Tayane Alves — <code>@tayane.dev</code></li>
+          </ul>
+        </article>
+      `;
+    }
+
+    function abrirPainel() {
+      renderDados();
+      telaLogin.classList.add("escondido");
+      telaPainel.classList.remove("escondido");
+    }
+
+    // Mostrar/ocultar senha (a senha fica visível na tela, como pedido).
+    btnVerSenha.addEventListener("click", () => {
+      const estaVisivel = inputSenha.type === "text";
+      inputSenha.type = estaVisivel ? "password" : "text";
+      btnVerSenha.textContent = estaVisivel ? "👁" : "🙈";
+      inputSenha.focus();
+    });
+
+    // Login no lado do cliente — sem hash, sem servidor, sem nada.
+    formLogin.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+
+      const usuario = inputUsuario.value.trim();
+      const senha = inputSenha.value;
+
+      if (usuario === CREDENCIAIS.usuario && senha === CREDENCIAIS.senha) {
+        erroLogin.textContent = "";
+        sessionStorage.setItem("logado", "1");
+        abrirPainel();
+      } else {
+        erroLogin.textContent = "Usuário ou senha incorretos. (dica: tente admin/admin)";
+      }
+    });
+
+    // Sair volta para a tela de login e limpa os dados do painel.
+    btnSair.addEventListener("click", () => {
+      sessionStorage.removeItem("logado");
+      alvoDados.innerHTML = "";
+      telaPainel.classList.add("escondido");
+      telaLogin.classList.remove("escondido");
+      inputSenha.value = "";
+      inputSenha.type = "password";
+      btnVerSenha.textContent = "👁";
+    });
+
+    // Se a sessão "ficar salva", reabre o painel (e injeta os dados de novo).
+    if (sessionStorage.getItem("logado") === "1") {
+      abrirPainel();
+    }
+  </script>
+</body>
+</html>

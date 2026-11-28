@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOL-A-PINO // CENTRAL</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Variação 1 · Fósforo
+   Terminal monocromático âmbar (fósforo P3), uma cor só em três intensidades.
+   Bordas retas, títulos embutidos na moldura, barras em caracteres de bloco. */
+:root {
+  --fundo: #0B0803;
+  --forte: #FFB000;
+  --medio: #C98A00;
+  --fraco: #6B4A05;
+  --apagado: #2A1E05;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --tela: 'VT323', 'IBM Plex Mono', monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--fundo); color: var(--forte);
+  font: 15px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .02em;
+  text-shadow: 0 0 6px rgba(255, 176, 0, .35);
+}
+/* linhas de varredura discretas */
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 3px);
+}
+a { color: inherit; }
+.tela { max-width: 1180px; margin: 0 auto; padding: 20px; display: grid; gap: 18px; grid-template-columns: 1fr 1fr 1fr; grid-template-areas: "topo topo topo" "sis quo tel" "reg reg cmd"; }
+
+.topo { grid-area: topo; display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--medio); padding-bottom: 10px; font-family: var(--tela); font-size: 28px; }
+.topo small { font-size: 22px; color: var(--medio); }
+.relogios { display: flex; gap: 28px; }
+.relogios span { color: var(--medio); font-size: 20px; margin-right: 8px; }
+
+.caixa { position: relative; border: 1px solid var(--medio); padding: 22px 16px 14px; min-height: 190px; }
+.caixa > h2 {
+  position: absolute; top: -11px; left: 12px; margin: 0; padding: 0 8px;
+  background: var(--fundo); font: 400 22px/1 var(--tela); color: var(--forte);
+}
+.sis { grid-area: sis; } .quo { grid-area: quo; } .tel { grid-area: tel; } .reg { grid-area: reg; } .cmd { grid-area: cmd; }
+
+.linha { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.linha .rot { color: var(--medio); }
+.tag { white-space: pre; }
+.tag.ruim { background: var(--forte); color: var(--fundo); text-shadow: none; padding: 0 4px; }
+.tag.fraco { color: var(--fraco); text-shadow: none; }
+
+.barra { font-family: var(--mono); letter-spacing: 0; white-space: pre; }
+.grande { font: 64px/1 var(--tela); }
+.grande small { font-size: 32px; color: var(--medio); }
+
+.reg ol { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+.reg li { display: flex; gap: 14px; padding: 2px 0; }
+.reg time { color: var(--fraco); text-shadow: none; }
+.reg .ok, .reg .perigo { color: var(--forte); }
+.reg li:not(.ok):not(.perigo) { color: var(--medio); }
+
+.cmd { display: flex; flex-direction: column; justify-content: space-between; }
+.prompt { font: 30px/1.2 var(--tela); text-decoration: none; display: block; padding: 6px 0; }
+.prompt:hover, .prompt:focus-visible { background: var(--forte); color: var(--fundo); text-shadow: none; outline: none; }
+.cursor { display: inline-block; width: .55em; height: .9em; background: currentColor; vertical-align: -0.08em; animation: pisca 1s steps(2) infinite; }
+@keyframes pisca { 50% { opacity: 0; } }
+.ajuda { color: var(--fraco); text-shadow: none; font-size: 13px; }
+
+body.liberado .tag.ruim { background: none; color: var(--forte); }
+
+@media (max-width: 900px) {
+  .tela { grid-template-columns: 1fr; grid-template-areas: "topo" "quo" "sis" "tel" "cmd" "reg"; }
+  .topo { flex-direction: column; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+</style>
+</head>
+<body>
+<main class="tela">
+  <header class="topo">
+    <div>SOL-A-PINO <small>// CENTRAL DE COMANDO · JUREMA-01</small></div>
+    <div class="relogios"><div><span>T-</span><b id="restante">--:--:--</b></div><div><span>UTC</span><b id="utc">--:--:--</b></div></div>
+  </header>
+
+  <section class="caixa sis"><h2>SISTEMAS</h2><div id="sistemas"></div></section>
+  <section class="caixa quo"><h2>QUÓRUM</h2>
+    <div class="grande" id="quorum">0<small>/3</small></div>
+    <div class="barra" id="quorum-barra"></div>
+    <div id="chaves" style="margin-top:10px"></div>
+  </section>
+  <section class="caixa tel"><h2>ENLACE</h2><div id="telemetria"></div></section>
+  <section class="caixa reg"><h2>REGISTRO</h2><ol id="registro"></ol></section>
+  <section class="caixa cmd"><h2>COMANDO</h2>
+    <a class="prompt" id="abrir">&gt; ABRIR RADIO <span class="cursor"></span></a>
+    <div class="ajuda">ENTER ABRE O RÁDIO DE EMERGÊNCIA · 145,800 MHZ</div>
+  </section>
+</main>
+<script src="estado.js"></script>
+<script>
+const { aoVivo, escapar, RADIO } = window.SolAPino;
+const $ = (id) => document.getElementById(id);
+$('abrir').href = RADIO;
+const barra = (frac, n = 20) => '█'.repeat(Math.round(frac * n)) + '░'.repeat(n - Math.round(frac * n));
+const linha = (rot, tag, cls = '') => `<div class="linha"><span class="rot">${rot}</span><span class="tag ${cls}">${tag}</span></div>`;
+
+aoVivo((e) => {
+  document.body.classList.toggle('liberado', e.liberado);
+  $('restante').textContent = e.liberado ? 'CONCLUÍDA' : e.restanteTexto;
+  $('utc').textContent = e.utc;
+  $('sistemas').innerHTML =
+    linha('B.E.R.T.H.A.', e.liberado ? '[ LIBERADA ]' : '[ LOCKDOWN ]', e.liberado ? '' : 'ruim') +
+    linha('E.N.E.D.I.N.A.', '[ DEGRADADO ]', 'ruim') +
+    linha('SUPORTE VIDA', e.liberado ? '[ NOMINAL ]' : '[ MÍNIMO ]', e.liberado ? '' : 'ruim') +
+    linha('ESTAÇÃO JUREMA', e.liberado ? '[ ABERTA ]' : '[ SELADA ]', e.liberado ? '' : 'ruim');
+  $('quorum').innerHTML = `${e.quorum}<small>/3</small>`;
+  $('quorum-barra').textContent = barra(e.quorum / 3, 21);
+  $('chaves').innerHTML = e.chaves.map((c) =>
+    linha(`CHAVE ${c.n} · ${c.curto}`, c.aceita ? '[ ACEITA ]' : '[ ------ ]', c.aceita ? '' : 'fraco')).join('');
+  $('telemetria').innerHTML =
+    linha('SINAL', `${e.sinal} DBM`) + `<div class="barra">${barra((e.sinal + 120) / 50)}</div>` +
+    linha('PERDA', `${e.perda}%`) + `<div class="barra">${barra(e.perda / 100)}</div>` +
+    linha('TEMP. MÓDULO', `${e.temperatura.toFixed(1).replace('.', ',')} °C`) + `<div class="barra">${barra((e.temperatura - 20) / 30)}</div>`;
+  $('registro').innerHTML = e.eventos.map((v) =>
+    `<li class="${v.tom ?? ''}"><time>${v.hora}</time><span>${escapar(v.texto)}</span></li>`).join('');
+});
+document.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && document.activeElement === document.body) location.href = RADIO; });
+</script>
+</body>
+</html>

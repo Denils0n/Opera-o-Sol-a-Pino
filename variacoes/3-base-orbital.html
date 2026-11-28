@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base Orbital · Sol a Pino</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Variação 3 · Base orbital
+   Cabine digital contemporânea: fundo quase preto, linhas finas, leituras
+   numéricas grandes. Ciano só no que é clicável; cor de estado só em estado. */
+:root {
+  --fundo: #06090E;
+  --painel: #0B1017;
+  --linha: #1B2431;
+  --texto: #DCE4EE;
+  --mudo: #7D8B9C;
+  --acao: #5CC8FF;
+  --perigo: #FF5A4F;
+  --alerta: #FFB547;
+  --ok: #3DDC97;
+  --corpo: 'IBM Plex Sans Condensed', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--fundo); color: var(--texto); font: 15px/1.45 var(--corpo); min-height: 100vh; }
+a { color: inherit; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.rot { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mudo); }
+
+.topo { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 28px; border-bottom: 1px solid var(--linha); }
+.topo__id { font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: 13px; }
+.topo__id span { color: var(--mudo); font-weight: 400; }
+.missao { text-align: center; }
+.missao b { display: block; font: 500 30px/1.1 var(--mono); letter-spacing: .02em; }
+.topo__utc { text-align: right; }
+.topo__utc b { font: 500 15px var(--mono); }
+
+.grade { max-width: 1240px; margin: 0 auto; padding: 28px; display: grid; grid-template-columns: 360px 1fr; gap: 28px; }
+
+/* Anel do quórum */
+.anel-bloco { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 28px 20px; border: 1px solid var(--linha); border-radius: 6px; background: var(--painel); }
+.anel { position: relative; width: 240px; height: 240px; }
+.anel svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.anel__centro { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.anel__centro b { font: 500 64px/1 var(--mono); }
+.anel__centro b small { font-size: 28px; color: var(--mudo); }
+.chaves { width: 100%; display: flex; flex-direction: column; }
+.chave { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--linha); font-size: 14px; }
+.chave span:last-child { font: 500 12px var(--mono); letter-spacing: .08em; color: var(--mudo); }
+.chave.aceita span:last-child { color: var(--ok); }
+
+/* Leituras */
+.direita { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.estado { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border: 1px solid var(--linha); border-left: 3px solid var(--perigo); border-radius: 6px; background: var(--painel); }
+.estado.ok { border-left-color: var(--ok); }
+.estado b { font-size: 20px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.estado .rot { margin-left: auto; }
+.leituras { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--linha); border-radius: 6px; background: var(--painel); }
+.leitura { padding: 18px 20px; border-right: 1px solid var(--linha); }
+.leitura:last-child { border-right: 0; }
+.leitura b { display: block; margin-top: 6px; font: 500 30px/1.1 var(--mono); }
+.leitura b small { font-size: 15px; color: var(--mudo); margin-left: 3px; }
+.leitura .perigo { color: var(--perigo); } .leitura .alerta { color: var(--alerta); } .leitura .ok { color: var(--ok); }
+
+.baixo { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; }
+.lista { border-top: 1px solid var(--linha); }
+.lista > div, .lista li { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--linha); font-size: 14px; }
+.lista ol { list-style: none; margin: 0; padding: 0; max-height: 240px; overflow-y: auto; }
+.lista li { justify-content: flex-start; }
+.lista time { font: 13px var(--mono); color: var(--mudo); min-width: 70px; }
+.ponto { display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); letter-spacing: .06em; }
+.ponto::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.c-perigo { color: var(--perigo); } .c-alerta { color: var(--alerta); } .c-ok { color: var(--ok); }
+h2 { margin: 0 0 10px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--acao); color: var(--acao); border-radius: 6px; text-decoration: none; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; width: 100%; }
+.botao:hover { background: var(--acao); color: var(--fundo); }
+.botao:focus-visible { outline: 2px solid var(--acao); outline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .grade { grid-template-columns: 1fr; }
+  .leituras { grid-template-columns: 1fr 1fr; }
+  .leitura:nth-child(2) { border-right: 0; }
+  .leitura:nth-child(-n+2) { border-bottom: 1px solid var(--linha); }
+  .baixo { grid-template-columns: 1fr; }
+  .topo { grid-template-columns: 1fr auto; }
+  .topo__utc { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="topo__id">Jurema <span>/ CMD · Sol a Pino</span></div>
+  <div class="missao"><span class="rot">Tempo restante</span><b class="num" id="restante">--:--:--</b></div>
+  <div class="topo__utc"><span class="rot">UTC</span> <b class="num" id="utc">--:--:--</b></div>
+</header>
+
+<main class="grade">
+  <section class="anel-bloco" aria-label="Quórum">
+    <span class="rot">Quórum das chaves mestras</span>
+    <div class="anel">
+      <svg viewBox="0 0 120 120" aria-hidden="true" id="anel"></svg>
+      <div class="anel__centro"><b class="num" id="quorum">0<small>/3</small></b><span class="rot">chaves</span></div>
+    </div>
+    <div class="chaves" id="chaves"></div>
+    <a class="botao" id="abrir">Abrir rádio · 145,800</a>
+  </section>
+
+  <div class="direita">
+    <div class="estado" id="estado"><span class="ponto c-perigo" id="estado-ponto"></span><b id="estado-txt">Lockdown nível 4</b><span class="rot">B.E.R.T.H.A.</span></div>
+
+    <div class="leituras">
+      <div class="leitura"><span class="rot">Temp. módulo</span><b id="temp">--<small>°C</small></b></div>
+      <div class="leitura"><span class="rot">Sinal</span><b id="sinal">--<small>dBm</small></b></div>
+      <div class="leitura"><span class="rot">Perda</span><b id="perda">--<small>%</small></b></div>
+      <div class="leitura"><span class="rot">Decorrido</span><b id="decorrido">--</b></div>
+    </div>
+
+    <div class="baixo">
+      <section><h2 class="rot">Sistemas</h2><div class="lista" id="sistemas"></div></section>
+      <section><h2 class="rot">Eventos</h2><div class="lista"><ol id="registro"></ol></div></section>
+    </div>
+  </div>
+</main>
+<script src="estado.js"></script>
+<script>
+const { aoVivo, escapar, RADIO } = window.SolAPino;
+const $ = (id) => document.getElementById(id);
+$('abrir').href = RADIO;
+
+function anel(chaves) {
+  // três arcos com respiro entre eles
+  const r = 52, c = 2 * Math.PI * r, seg = c / 3, gap = 6;
+  return chaves.map((k, i) =>
+    `<circle cx="60" cy="60" r="${r}" fill="none" stroke-width="8" stroke="${k.aceita ? 'var(--ok)' : 'var(--linha)'}"
+      stroke-dasharray="${seg - gap} ${c - seg + gap}" stroke-dashoffset="${-i * seg}"/>`).join('');
+}
+const sis = (nome, txt, cor) => `<div><span>${nome}</span><span class="ponto ${cor}">${txt}</span></div>`;
+
+aoVivo((e) => {
+  $('restante').textContent = e.liberado ? 'CONCLUÍDA' : e.restanteTexto;
+  $('utc').textContent = e.utc;
+  $('anel').innerHTML = anel(e.chaves);
+  $('quorum').innerHTML = `${e.quorum}<small>/3</small>`;
+  $('chaves').innerHTML = e.chaves.map((c) =>
+    `<div class="chave ${c.aceita ? 'aceita' : ''}"><span>${c.n} · ${escapar(c.dona)}</span><span>${c.aceita ? 'ACEITA' : 'PENDENTE'}</span></div>`).join('');
+  $('estado').classList.toggle('ok', e.liberado);
+  $('estado-ponto').className = `ponto ${e.liberado ? 'c-ok' : 'c-perigo'}`;
+  $('estado-txt').textContent = e.liberado ? 'Lockdown anulado' : 'Lockdown nível 4';
+  const t = e.temperatura;
+  $('temp').innerHTML = `<span class="${e.liberado ? 'ok' : t >= 44 ? 'perigo' : t >= 38 ? 'alerta' : ''}">${t.toFixed(1).replace('.', ',')}</span><small>°C</small>`;
+  $('sinal').innerHTML = `<span class="${e.liberado ? '' : 'perigo'}">${e.sinal}</span><small>dBm</small>`;
+  $('perda').innerHTML = `<span class="${e.liberado ? '' : 'alerta'}">${e.perda}</span><small>%</small>`;
+  $('decorrido').textContent = e.decorridoTexto;
+  $('sistemas').innerHTML =
+    sis('B.E.R.T.H.A.', e.liberado ? 'LIBERADA' : 'LOCKDOWN', e.liberado ? 'c-ok' : 'c-perigo') +
+    sis('E.N.E.D.I.N.A.', 'DEGRADADO', 'c-alerta') +
+    sis('Suporte à vida', e.liberado ? 'NOMINAL' : 'MÍNIMO', e.liberado ? 'c-ok' : 'c-alerta') +
+    sis('Enlace VHF', e.liberado ? 'ESTÁVEL' : 'INSTÁVEL', e.liberado ? 'c-ok' : 'c-alerta');
+  $('registro').innerHTML = e.eventos.map((v) =>
+    `<li><time>${v.hora}</time><span class="${v.tom === 'ok' ? 'c-ok' : v.tom === 'perigo' ? 'c-perigo' : ''}">${escapar(v.texto)}</span></li>`).join('');
+});
+</script>
+</body>
+</html>

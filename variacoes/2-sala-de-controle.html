@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sala de Controle · Sol a Pino</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23111'/%3E%3Ccircle cx='12' cy='12' r='4.5' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* Variação 2 · Sala de controle
+   Console de controle de missão dos anos 60: chapa cinza-bege, relógios digitais
+   no alto, matriz de lâmpadas rotuladas e telas pretas embutidas no console. */
+:root {
+  --sala: #1A1B1C;
+  --chapa: #BDB7A6;
+  --chapa-escura: #A39D8C;
+  --gravado: #3B3A35;
+  --moldura: #2B2B29;
+  --tela: #0C0F0E;
+  --fosforo: #E8F1EC;
+  --fosforo-fraco: #7F9089;
+  --vermelho: #E0402F;
+  --ambar: #F0A23A;
+  --verde: #4FC37A;
+  --rotulo: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --digito: 'Share Tech Mono', ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--sala); color: var(--gravado); font: 500 15px/1.4 var(--rotulo); min-height: 100vh; padding: 24px 16px; }
+a { color: inherit; }
+.console { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+/* Faixa de relógios */
+.relogios { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; }
+.relogio { background: var(--moldura); border-radius: 4px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.relogio span { font: 600 12px var(--rotulo); letter-spacing: .14em; color: #8C8A82; text-transform: uppercase; }
+.relogio b { font: 400 34px/1 var(--digito); color: var(--ambar); letter-spacing: .04em; }
+.relogio--nome b { font: 700 26px/1.25 var(--rotulo); color: #E9E5DA; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Chapa do console */
+.chapa {
+  background: linear-gradient(var(--chapa), var(--chapa-escura));
+  border-radius: 6px; padding: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 0 #00000055;
+  display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px;
+}
+.rotulo-secao { font: 700 13px var(--rotulo); letter-spacing: .18em; text-transform: uppercase; margin: 0 0 8px; color: var(--gravado); }
+
+/* Lâmpadas */
+.lampadas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.lampada {
+  background: #2E2D2A; border-radius: 3px; padding: 10px 6px; text-align: center;
+  font: 700 13px/1.15 var(--rotulo); letter-spacing: .08em; text-transform: uppercase;
+  color: #6B6A64; border: 2px solid #1E1E1C; min-height: 54px; display: grid; place-items: center;
+}
+.lampada.vermelha { background: var(--vermelho); color: #2A0905; box-shadow: 0 0 14px rgba(224,64,47,.45); }
+.lampada.ambar { background: var(--ambar); color: #2E1C02; box-shadow: 0 0 14px rgba(240,162,58,.4); }
+.lampada.verde { background: var(--verde); color: #062312; box-shadow: 0 0 14px rgba(79,195,122,.4); }
+.lampada.pisca { animation: lampada 1.2s steps(2) infinite; }
+@keyframes lampada { 50% { filter: brightness(.55); box-shadow: none; } }
+
+/* Botão protegido */
+.acao { margin-top: 16px; display: flex; align-items: center; gap: 14px; }
+.botao {
+  display: inline-block; text-decoration: none; text-transform: uppercase;
+  font: 700 17px var(--rotulo); letter-spacing: .12em; color: #F6F1E6;
+  background: #2F3A45; padding: 14px 22px; border-radius: 4px;
+  border: 3px solid #1C232A; box-shadow: 0 3px 0 #11161A;
+}
+.botao:active { transform: translateY(2px); box-shadow: 0 1px 0 #11161A; }
+.botao:focus-visible { outline: 3px solid var(--ambar); outline-offset: 2px; }
+.acao small { font: 600 12px var(--rotulo); letter-spacing: .12em; text-transform: uppercase; }
+
+/* Telas embutidas */
+.telas { display: grid; grid-template-rows: auto 1fr; gap: 14px; }
+.crt { background: var(--moldura); border-radius: 6px; padding: 10px; }
+.crt__vidro { background: var(--tela); border-radius: 10px / 14px; padding: 14px 16px; font: 15px/1.55 var(--digito); color: var(--fosforo); min-height: 120px; box-shadow: inset 0 0 30px rgba(0,0,0,.8); }
+.crt__titulo { color: var(--fosforo-fraco); display: flex; justify-content: space-between; border-bottom: 1px dashed #2C3631; padding-bottom: 6px; margin-bottom: 8px; }
+.crt table { width: 100%; border-collapse: collapse; }
+.crt td { padding: 1px 0; }
+.crt td:last-child { text-align: right; }
+.crt .fraco { color: var(--fosforo-fraco); }
+.crt .ruim { color: #FF8A7A; }
+.crt .bom { color: #8CF0AE; }
+.crt ol { list-style: none; margin: 0; padding: 0; max-height: 210px; overflow-y: auto; }
+.crt li { display: flex; gap: 14px; }
+
+@media (max-width: 860px) {
+  .relogios { grid-template-columns: 1fr 1fr; }
+  .relogio--nome { grid-column: 1 / -1; }
+  .chapa { grid-template-columns: 1fr; padding: 12px; }
+  body { padding: 12px 10px; }
+  .relogio b { font-size: 24px; }
+  .lampada { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .lampada.pisca { animation: none; } }
+</style>
+</head>
+<body>
+<div class="console">
+  <div class="relogios">
+    <div class="relogio relogio--nome"><span>Estação Experimental Jurema</span><b>Controle de Missão · Sol a Pino</b></div>
+    <div class="relogio"><span>GMT</span><b id="utc">--:--:--</b></div>
+    <div class="relogio"><span>Decorrido</span><b id="decorrido">--:--:--</b></div>
+    <div class="relogio"><span>Restante</span><b id="restante">--:--:--</b></div>
+  </div>
+
+  <div class="chapa">
+    <div>
+      <p class="rotulo-secao">Painel de alarmes</p>
+      <div class="lampadas" id="lampadas"></div>
+      <div class="acao">
+        <a class="botao" id="abrir">Rádio de emergência</a>
+        <small>VHF 145,800</small>
+      </div>
+    </div>
+    <div class="telas">
+      <div class="crt"><div class="crt__vidro">
+        <div class="crt__titulo"><span>SISTEMAS</span><span id="quorum-txt">QUORUM 0/3</span></div>
+        <table id="sistemas"></table>
+      </div></div>
+      <div class="crt"><div class="crt__vidro">
+        <div class="crt__titulo"><span>REGISTRO DE EVENTOS</span><span>GMT</span></div>
+        <ol id="registro"></ol>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script src="estado.js"></script>
+<script>
+const { aoVivo, escapar, RADIO } = window.SolAPino;
+const $ = (id) => document.getElementById(id);
+$('abrir').href = RADIO;
+const lamp = (txt, cor, pisca) => `<div class="lampada ${cor ?? ''} ${pisca ? 'pisca' : ''}">${txt}</div>`;
+
+aoVivo((e) => {
+  $('utc').textContent = e.utc;
+  $('decorrido').textContent = e.decorridoTexto;
+  $('restante').textContent = e.liberado ? '--:--:--' : e.restanteTexto;
+  const t = e.temperatura;
+  $('lampadas').innerHTML =
+    lamp('Lockdown', e.liberado ? null : 'vermelha', !e.liberado) +
+    lamp('Transponder', 'ambar') +
+    lamp('Enlace VHF', e.liberado ? 'verde' : 'ambar') +
+    e.chaves.map((c) => lamp(`Chave ${c.n}`, c.aceita ? 'verde' : null)).join('') +
+    lamp('Refrigeração', e.liberado ? 'verde' : t >= 44 ? 'vermelha' : 'ambar', !e.liberado && t >= 44) +
+    lamp('Suporte vida', e.liberado ? 'verde' : 'ambar') +
+    lamp('Quórum', e.liberado ? 'verde' : null);
+  $('quorum-txt').textContent = `QUORUM ${e.quorum}/3`;
+  const fila = (a, b, cls = '') => `<tr><td class="fraco">${a}</td><td class="${cls}">${b}</td></tr>`;
+  $('sistemas').innerHTML =
+    fila('B.E.R.T.H.A.', e.liberado ? 'LIBERADA' : 'LOCKDOWN NV4', e.liberado ? 'bom' : 'ruim') +
+    fila('E.N.E.D.I.N.A.', 'TRANSPONDER DEGR.', 'ruim') +
+    fila('SINAL', `${e.sinal} DBM`) +
+    fila('PERDA PACOTES', `${e.perda} %`) +
+    fila('TEMP MODULO', `${e.temperatura.toFixed(1)} C`, e.temperatura >= 44 ? 'ruim' : '');
+  $('registro').innerHTML = e.eventos.map((v) =>
+    `<li><span class="fraco">${v.hora}</span><span class="${v.tom === 'ok' ? 'bom' : v.tom === 'perigo' ? 'ruim' : ''}">${escapar(v.texto)}</span></li>`).join('');
+});
+</script>
+</body>
+</html>

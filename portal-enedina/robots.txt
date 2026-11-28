@@ -1,0 +1,12 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /backup/
+Disallow: /secret/
+Disallow: /private/
+Disallow: /.git/
+
+# Transponder degradado: varreduras automatizadas não são suportadas.
+Sitemap: /sitemap.xml
+Disallow: /monitoramento.php
+Disallow: /teste.php
+Disallow: /file/

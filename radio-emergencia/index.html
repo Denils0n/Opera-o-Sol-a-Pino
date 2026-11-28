@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <title>RÁDIO DE EMERGÊNCIA // 145,800</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%230B0803'/%3E%3Cpath d='M5 15h14' stroke='%23FFB000' stroke-width='2.5'/%3E%3Crect x='5' y='7' width='5' height='6' fill='%23FFB000'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cenas.css">
+</head>
+<body>
+    <div class="monitor">
+    <div class="monitor__moldura">
+    <div class="monitor__tela">
+    <main class="terminal">
+        <header class="topo">
+            <div class="topo__titulo">RÁDIO DE EMERGÊNCIA <span>// VHF 145,800 MHZ · CANAL 01</span></div>
+            <div class="topo__direita">
+                <span id="selo-quorum">QUÓRUM <b id="quorum-contagem">0</b>/3</span>
+                <a href="../">[ CENTRAL ]</a>
+            </div>
+        </header>
+
+        <div class="status" aria-label="Estado do enlace">
+            <span class="tag" id="aviso"><span id="selo-lockdown"></span><span id="selo-lockdown-texto">LOCKDOWN ATIVO</span></span>
+            <span>SINAL <span class="sinal" id="sinal-barras" aria-hidden="true"><span></span><span></span><span></span><span></span></span> <span id="sinal-dbm">-114 DBM</span></span>
+            <span>PERDA <span id="perda">35%</span></span>
+            <span>MÓDULO <span id="temperatura">31,0 °C</span></span>
+            <span><span id="relogio">--:--:--</span> UTC</span>
+            <span class="ao-vivo"><span class="ponto" aria-hidden="true"></span>Em escuta</span>
+            <span hidden id="relogio-data"></span><span hidden id="temperatura-barra"></span>
+        </div>
+        <p class="aviso-linha" id="aviso-texto">SINAL PRECÁRIO. PREFIRA MENSAGENS CURTAS.</p>
+
+        <section class="caixa" aria-label="Transcrição do rádio">
+            <h1>TRANSMISSÃO · DRA. ALINE MAIA</h1>
+            <div class="conversa" id="conversa" role="log" aria-live="polite" aria-label="Transcrição do rádio"></div>
+            <form class="compositor" id="compositor" autocomplete="off">
+                <label for="entrada" class="compositor__prompt">EQUIPE&gt;</label>
+                <input type="text" id="entrada" class="compositor__entrada"
+                       placeholder="digite aqui ou /ajuda" maxlength="240" spellcheck="false">
+                <button type="submit" class="compositor__tx" id="enviar">[ TX ]</button>
+            </form>
+        </section>
+        <div class="atalhos" id="atalhos" aria-label="Comandos rápidos"></div>
+    </main>
+    </div>
+    </div>
+    <div class="monitor__queixo" aria-hidden="true">
+        <span class="monitor__marca">JUREMA <b>VT-145</b></span>
+        <span class="monitor__controles"><span class="botao-giro"></span><span class="botao-giro"></span><span class="led"></span></span>
+    </div>
+    </div>
+
+    <script src="script.js" defer></script>
+    <script src="cenas.js" defer></script>
+</body>
+</html>
